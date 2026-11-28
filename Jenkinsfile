@@ -14,6 +14,7 @@ stages{
         git 'https://github.com/sonal0409/DevOpsCodeDemo.git'
     }
     }
+    //Stage part starts here
     stage('Code Review'){
         steps{
         sh 'mvn pmd:pmd'
