@@ -35,6 +35,7 @@ pipeline {
                 success {
                     echo 'Tests passed!'
                     junit '**/target/surefire-reports/*.xml'
+                    recordIssues sourceCodeRetention: 'LAST_BUILD', tools: [pmdParser(pattern: '**/pmd.xml')]
                 }
             }
         }
