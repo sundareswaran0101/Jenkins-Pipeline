@@ -7,6 +7,7 @@ agent any
 tools{
     maven 'mymaven'
 }
+// Stage part starts here
 stages{
     stage('Checkout Code'){
         steps{
