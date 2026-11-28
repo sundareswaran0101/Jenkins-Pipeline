@@ -1,4 +1,3 @@
-//New file
 //This is first file
 //No code is written here
 pipeline{
