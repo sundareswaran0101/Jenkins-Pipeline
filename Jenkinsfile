@@ -7,7 +7,7 @@ pipeline {
     tools {
         maven 'mymaven'
     }
-
+//Stages for the pipeline
     stages {
         stage('Checkout Code') {
             steps {
@@ -30,6 +30,17 @@ pipeline {
         stage('Test the Code') {
             steps {
                 sh 'mvn test'
+            }
+            post {  
+                success {
+                    echo 'Tests passed!'
+                    junit '**/target/surefire-reports/*.xml'
+                }
+            }
+        }
+        stage('Package the Code') {
+            steps {
+                sh 'mvn package'
             }
         }
     }
