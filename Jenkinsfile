@@ -17,6 +17,7 @@ pipeline {
 
         stage('Code Review') {
             steps {
+                sh 'mvn compile'
                 sh 'mvn pmd:pmd'
             }
         }
@@ -24,11 +25,14 @@ pipeline {
         stage('Compile Code') {
             steps {
                 sh 'mvn compile'
+                sh 'mvn pmd:pmd '
             }
         }
 
         stage('Test the Code') {
             steps {
+                sh 'mvn compile'
+                sh 'mvn pmd:pmd'    
                 sh 'mvn test'
             }
             post {  
